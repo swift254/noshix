@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+‎<html>
+‎
+‎<head>
+‎    <title>Registration Page</title>
+   <meta name="google-site-verification" content="7gVVc2MkDwBTkZZ4nkho8XForsR-1rmzD0aEZgnOAJo" />
+‎</head>
+<style>
+body{
+      background-color: green;
+      font-family: sans-serif,Arial;
+}
+header{
+      background-color: green;
+      color: blue;
+      padding: 20px;
+}
+nav ul{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+}
+nav li{
+      display: inline-block;
+      margin-right: 20px;
+}
+nav a{
+      color: green;
+      text-decoration: none;
+}
+nav a : hover{
+      text-decoration: underline;
+}
+section{
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+}
+h1{
+      color: black;
+      font-size: 32px;
+      margin bottom:20px;
+}
+h2{
+      color: black;
+      font-size: 24px;
+      margin-bottom: 10px;
+}
+label{
+      display: block;
+      margin-bottom: 5px;
+      color: black;
+}
+input[type="text"],
+input [type"email"]{
+      width: 100%;
+      padding: 10px;
+      border: 1px solid green;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 16px;
+}
+input [ type="submit"]{
+      background-color: white;
+      color: green;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font size: 16px;
+      cursor: pointer;
+}
+input [type="submit"]:hover{
+      background-color: white;
+      color: green;
+}
+footer{
+        background-color: green;
+        color: blue;
+        padding: 20px;
+        text-align: center;
+}
+</style>
+‎<body>
+  <section>
+‎    <div class="container">
+‎        <h1>Registration Page</h1>
+‎        <form method="post" action="login.html">
+    <label for="name">Name:</label>
+    <input type="name" id="name" name="name"required>
+    <label for="Username">Username:</label>
+    <input type="Username" id="Username" name="Username"required>
+    <label for="Email">Email:</label>
+    <input type="Email" id="Email" name="Email"required>
+    <label for="Password">Password:</label>
+    <input type="Password" id="Password" name="Password"required>
+    <div id="radio">
+    Are you a member of OnlineFoodShop:
+              Yes <input type="radio"  name="eligible">
+              No <input type="radio" name="eligible">
+      </div>
+‎    <section><input type="submit"value="Register"></section>
+‎        </form>
+‎        <p> Already have an account?</p>
+‎        <a href="login.html">Click Here</a>
+‎    </div>
+‎    <br>
+</section>
+‎</body>
+‎</html>

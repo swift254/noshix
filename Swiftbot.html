@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+    <meta name="google-site-verification" content="7gVVc2MkDwBTkZZ4nkho8XForsR-1rmzD0aEZgnOAJo" />
+  </head>
+  <style>
+    body{
+          background-color: white;
+          font-family: sans-serif,Arial;
+        }
+    section{
+          max-width: 600px;
+          margin: 0 auto;
+          padding: 20px;
+          }
+    p{
+          color: green;
+          font-size: 24px;
+          margin-bottom: 10px;
+          }
+    input[type="text"],
+    input [type"email"]{
+          width: 100%;
+          padding: 10px;
+          border: 1px solid green;
+          border-radius: 5px;
+          margin-bottom: 10px;
+          font-size: 16px;
+          }
+    input [ type="submit"]{
+          background-color: white;
+          color: green;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          font size: 16px;
+          cursor: pointer;
+          }
+    input [type="submit"]:hover{
+          background-color: white;
+          color: green;
+          }
+    footer{
+          background-color: white;
+          color: blue;
+          padding: 20px;
+          text-align: center;
+          }
+  </style>
+  <body>
+<link rel="stylesheet" href="master.css">
+<div class="chat-widget" id="chatWidget">
+  <section>
+  <div class="chat-header">
+      <span>Support Chat</span>
+    <button id="closeChat">&times;</button>
+  </div>
+</section>
+<section>
+  <div class="chat-body" id="chatBody">
+    <p class="bot-msg">Hi there! Need help with a current order?</p>
+    </div>
+    </section>
+<section>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Type a message..." required>
+<button class="chat-fab" id="openChat"><span></span></button>
+      <button id="sendChat">Send</button>
+    </div>
+    </section>
+    </div>
+    <script type="javascript">
+      //Get Elements
+      const chatWidget = document.getElementById('chatWidget');
+      const openChatBtn = document.getElementById('openChat');
+      const closechatBtn = document.getElementById('closeChat');
+      const chatInput = document.getElementById('chatInput');
+      const sendChatBtn = document.getElementById('sendChat');
+      const chatBody = document.getElementById('chatBody');
+      // Toggle chat Window
+      openChatBtn.addEventListener('click', ()=>{
+        chatWidget.style.display = 'flex';
+        openChatBtn.style.display = 'none';
+      });
+      closechatBtn.addEventListener('click',() =>{
+        chatWidget.style.display = 'none';
+        openChatBtn.style.display = 'block';
+      });
+      // Send message logic
+      function sendMessage() {
+        const text = chatInput.value.trim();
+        if (text!== "") {
+          //Create user message bubble
+          document.createElement('div');
+          msgDiv.classList.add('user-msg');
+          msgDiv.innerText = text;
+          chatBody.appendChild(msgDiv);
+          // Clear input and scroll to bottom
+          chatInput.value ="";
+          chatBody.scrollTop = chatBody.scrollHeight;
+          // Optional: Simulate a bot response
+          setTimeout(() =>{
+            const botDiv = document.createElement('div');
+            botDiv.classList.add(bot-msg);
+            botDiv.style.marginTop = '10px';
+            botDiv.innerText = "Connecting you to a live agent..."
+            chatBody.appendChild(botDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+          }, 1000);
+        }
+      }
+      sendChatBtn.addEventListener('click', sendMessage);
+      chatInput.addEventListener('keypress'(e) => {
+        if(e.key==='Enter') sendMessage();
+      });
+    </script>
+  </body>
+  <footer>
+  ‎        <section><p>&copy; 2026 Swift Bee Delivery Application</p></section>
+  ‎    </footer>
+  </html>

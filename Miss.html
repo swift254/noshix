@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+    <title></title>
+  </head>
+<style>
+body{
+      background-color: white;
+      font-family: sans-serif,Arial;
+    }
+section{
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      }
+h2{
+      color: green;
+      font-size: 24px;
+      margin-bottom: 10px;
+      }
+input[type="text"],
+input [type"email"]{
+      width: 100%;
+      padding: 10px;
+      border: 1px solid green;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      }
+input [ type="submit"]{
+      background-color: white;
+      color: green;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font size: 16px;
+      cursor: pointer;
+      }
+input [type="submit"]:hover{
+      background-color: white;
+      color: green;
+      }
+footer{
+      background-color: white;
+      color: blue;
+      padding: 20px;
+      text-align: center;
+      }
+    </style>
+    <body>
+<section>
+<h2>Enter Username</h2>
+<div id="orderId">
+  <input type="text" placeholder="Enter Username">
+</div>
+</section>
+<section>
+<h2>Enter Missing items</h2>
+<div id="itemForm">
+  <textarea name="message" rows="4" cols="10" placeholder="Tell Us More..." class="mt-1 block w-full p-3 rounded-lg border-gray-300 bg-white border outline-none focus:ring-2 focus:ring-orange-500" required></textarea>
+</div>
+</section>
+<section>
+<button id="pressBtn" value="submit">Submit request</button>
+</section>
+<script type="text/javascript">
+  const itemForm = document.getElementById('itemForm');
+  const orderId = document.getElementById('orderId');
+  const pressBtn = document.getElementById('pressBtn');
+
+  itemForm.length();
+  if (itemForm < 10) {
+    appendMessage('Invalid input, Please try again');
+  } else {
+    appendMessage('Processing...');
+  }
+  // Send message logic
+  function sendMessage() {
+    const text = textItem.value.trim();
+    if (text!== "") {
+      //Create user message bubble
+      document.createElement('div');
+      textItem.classList.add('user-msg');
+      textItem.innerText = text;
+      itemForm.appendChild(textItem);
+      // Clear input and scroll to bottom
+      itemForm.value ="";
+      itemForm.scrollTop = itemForm.scrollHeight;
+      // Optional: Simulate a bot response
+      setTimeout(() =>{
+        const bee = document.createElement('div');
+        bee.style.marginTop = '10px';
+        bee.innerText = "Connecting you to a live agent..."
+        itemForm.appendChild(bee);
+        itemForm.scrollTop = itemForm.scrollHeight;
+      }, 1000);
+    }
+  }
+  pressBtn.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keypress'(e) => {
+    if(e.key==='Enter') sendMessage();
+  });
+  </script>
+</body>
+<footer>
+‎        <section><p>&copy; 2026 Swift Bee Delivery Application</p></section>
+‎    </footer>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+‎<html>
+‎    <head>
+‎        <title>Swift Bee Shopping Web Application</title>
+<meta name="google-site-verification" content="7gVVc2MkDwBTkZZ4nkho8XForsR-1rmzD0aEZgnOAJo" />
+‎    </head>
+‎    <body>
+  <style>
+  body{
+        background-color: white;
+        color: green;
+  }
+  h1{
+    color: black;
+  }
+  header{
+        background-color: green;
+        color: green;
+  }
+  nav {
+  ‎      background-color: white;
+  ‎    padding: 10px;
+  ‎  }
+  nav a {
+        background-color: white;
+  ‎      color: blue;
+  ‎  }
+  nav a:hover {
+  ‎    background-color: red;
+  ‎    color: blue;
+  ‎  }
+  button {
+  ‎    background-color: green;
+  ‎    color: green;
+  ‎    border: none;
+  ‎    padding: 10px;
+  ‎    cursor: pointer;
+  ‎  }
+
+  footer{
+        background-color: green;
+        margin-top: 348px;
+        color: blue;
+        max width: 0px;
+  }
+  </style>
+‎        <header>
+‎            <h1>Welcome <?php
+‎            $user = $_SESSION["user"];
+‎            echo $user["name"];
+‎            ?> to Swift Bee Shopping Web Application</h1>
+‎        </header>
+<div  id="mySidebar"class="sidebar">
+<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+<a href="shop.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="cart.php">Cart</a>
+<a href="logout.php">Logout</a>
+</div>
+<div id="main">
+  <button class="openbtn" onclick="openNav()">&#9776;</button>
+</div>
+<style>
+/* Sidebar base styles*/
+.sidebar{
+  height: 100%;
+  width: 0; /*Hidden by default*/
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;/*Smooth sliding effect*/
+  padding-top: 60px;
+}
+/* Links inside the sidebar*/
+.sidebar a{
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: flex;
+  transition: 0.3s;
+}
+/*Hover effect for links*/
+.sidebar a:hover{
+  color: #f1f1f1;
+}
+/*Close button position*/
+.sidebar .closebtn{
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+/*Style the open button*/
+.openbtn{
+  font-size: 20px;
+  cursor: pointer;
+  background-color: green;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+}
+.openbtn:hover{
+  background-color: red;
+}
+/*Push the main content to the right when side bar opens*/
+#main{
+  transition: margin-left.5s;
+  padding: 20px;
+}
+</style>
+<script type="text/javascript">
+function openNav() {
+  document.getElementById("").style.width ="250px";
+  document.getElementById("main").style.marginLeft ="250px";
+}
+function closeNav() {
+  document.getElementById("").style.width ="0";
+}
+</script>
+<main>
+  <section>
+  <div class="search-container">
+      <section>
+      <input type="text" id="searchInput" placeholder="Swift Bee Products" onkeyup="filterList()">
+      </section>
+  </div>
+  </section>
+  <script>
+        function filterList(){
+          //Get the search input and the List
+          const input = document.getElementById('searchInput');
+          const filter = input.value.toLowercase();
+          const ul = document.getElementById('itemList');
+          const li = ul.getElementByTagName('li');
+
+          //Loop throgh all list items and hide those that dont match
+          for(let i =0; i<li.length; i++){
+            const textValue = li[i].textContent||
+            li[i].innerText;
+
+            if(textValue.toLowercase().indexOf(filter)>-1){
+              li[i].style.display =""; //show Item
+            } else {
+              li[i].style.display ="none";//Hide item
+            }
+          }
+        }
+</script>
+<main>
+‎            <section>
+‎                <h2>Products</h2>
+‎                <ul>
+‎                    <li>
+‎                        <h3>Swift Bee Bag</h3>
+‎                        <img src=
+‎"https://media.geeksforgeeks.org/wp-content/uploads/20230407154213/gfg-bag.jpg"
+‎                               alt="Product 1">
+‎                        <p>Bag with 2 Extra pockets</p>
+‎                        <p><span>$12</span></p>
+‎
+‎                        <form method="post" action="shop.php">
+‎                            <input type="hidden"
+‎                                   name="product_id"
+‎                                   value="1">
+‎                            <label for="product1_quantity">
+‎                                  Quantity:
+‎                            </label>
+‎                            <input type="number"
+‎                                   id="product1_quantity"
+‎                                   name="product_quantity"
+‎                                   value=""
+‎                                   min="0"
+‎                                   max="10">
+‎                            <button type="submit"
+‎                                    name="add_to_cart">
+‎                                Add to Cart
+‎                           </button>
+‎                        </form>
+‎                    </li>
+‎                    <li>
+‎                        <h3>Bee T-Shirt</h3>
+‎                        <img src=
+‎"https://media.geeksforgeeks.org/wp-content/uploads/20230407153931/gfg-tshirts.jpg"
+‎                             alt="Product 2">
+‎                        <p>100% cotton t-shirts</p>
+‎                        <p>
+‎                            <span>$20</span>
+‎                        </p>
+‎
+‎                        <form method="post" action="shop.php">
+‎                            <input type="hidden"
+‎                                   name="product_id"
+‎                                   value="2">
+‎                            <label for="product2_quantity">
+‎                                  Quantity:
+‎                            </label>
+‎                            <input type="number"
+‎                                   id="product2_quantity"
+‎                                   name="product_quantity"
+‎                                   value=""
+‎                                   min="0"
+‎                                   max="10">
+‎                            <button type="submit"
+‎                                    name="add_to_cart">
+‎                                Add to Cart
+‎                           </button>
+‎                        </form>
+‎                    </li>
+‎                    <li>
+‎                        <h3>Swift Hoodie</h3>
+‎                        <img src=
+‎"https://media.geeksforgeeks.org/wp-content/uploads/20230407153938/gfg-hoodie.jpg"
+‎                             alt="Product 3">
+‎                        <p>Black Color Stylish Hoodie</p>
+‎                        <p>
+‎                              <span>$50</span>
+‎                        </p>
+‎
+‎                        <form method="post" action="shop.php">
+‎                            <input type="hidden"
+‎                                   name="product_id"
+‎                                   value="3">
+‎                            <label for="product3_quantity">
+‎                                  Quantity:
+‎                            </label>
+‎                            <input type="number"
+‎                                   id="product3_quantity"
+‎                                   name="product_quantity"
+‎                                   value=""
+‎                                   min="0"
+‎                                   max="10">
+‎                            <button type="submit"
+‎                                    name="add_to_cart">
+‎                                Add to Cart
+‎                            </button>
+‎                        </form>
+‎                    </li>
+‎                             
+‎                    <!-- Add forms for the other products here -->
+‎                </ul>
+‎            </section>
+‎        </main>
+‎        <footer>
+‎        <section><p>&copy; 2026 Swift Bee Delivery Application</p></section>
+‎    </footer>
+‎        <script src="shop.php"></script>
+‎    </body>
+‎</html>

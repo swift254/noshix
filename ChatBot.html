@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+    <meta name="google-site-verification" content="7gVVc2MkDwBTkZZ4nkho8XForsR-1rmzD0aEZgnOAJo" />
+  </head>
+  <style>
+    body{
+          background-color: white;
+          font-family: sans-serif,Arial;
+        }
+    section{
+          max-width: 600px;
+          margin: 0 auto;
+          padding: 20px;
+          }
+    div{
+          color: green;
+          font-size: 24px;
+          margin-bottom: 10px;
+          }
+    h2{
+                color: green;
+                font-size: 24px;
+                margin-bottom: 10px;
+          }
+    input[type="text"],
+    input [type"email"]{
+          width: 100%;
+          padding: 10px;
+          border: 1px solid green;
+          border-radius: 5px;
+          margin-bottom: 10px;
+          font-size: 16px;
+          }
+    input [ type="submit"]{
+          background-color: white;
+          color: green;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          font size: 16px;
+          cursor: pointer;
+          }
+    input [type="submit"]:hover{
+          background-color: white;
+          color: green;
+          }
+    footer{
+          background-color: white;
+          color: blue;
+          padding: 20px;
+          text-align: center;
+          }
+  </style>
+  <body>
+<div id="chatBody" class="h-64 p-4 overflow-y space-y-2 bg-gray-50">
+  <section><div class="bg-gray-200 p-2 rounded-lg w-fit">Hi! I'm SwiftBot Whats the Issue?</div></section>
+  <div id="botOptions" class="flex flex-wrap gap2 mt-2">
+    <section>
+      <form action="Miss.html" method="post">
+        <section><button onclick="handleBotChoice('Missing an Item')" class="border border-orange-500 px-3 py-1 rounded-full text-xs hover:bg-orange-500 hover:text-white">Missing an Item</button></section>
+      </form>
+      <form action="SwiftBot.html" method="post">
+    <section><button onclick="handleBotChoice('Talk to Human')" class="border border-orange-500 px-3 py-1 rounded-full text-xs hover:bg-orange-500 hover:text-white">Other/Agent</button><section>
+      </form>
+    </section>
+</div>
+</div>
+<script type="javascript">
+  function handleBotChoice(choice) {
+    //1.Display the users choice in the chat appendMessage(choice, 'customer');
+    document.getElementById('botOptions').classList.add('hidden')
+    //2.Automated Logic
+    setTimeout(() =>{
+      if (choice==='Track Order') {
+        appendMessage("Your rider is a few minutes away",'bot');
+        appendMessage("Need anything else?"'bot');
+        document.getElementById('botOptions').classList.remove('hidden')
+      }
+      elseif(choice==='Talk to Human') {
+        appendMessage("Connecting you to an Agent",'bot');
+        //This triggers the Socket.io room join we but earlier
+        socket.emit('join room',orderId);
+        enableTextInput();// show the actual typing bar
+      }else {
+        appendMessage('We're going to work on it.')
+      }
+    }, 1000);
+  }
+function appendMessage(text,sender) {
+  const msgDiv = document.createElement('div');
+  msgDiv.className=sender==='customer'?"bg-orange-500 text-white p-2 rounded-lg w-fit ml-auto":"bg-gray-500 text-white p-2 rounded-lg w-fit;";
+  msgDiv.innerText = text;
+  chatBody.appendChild(msgDiv);
+  chatBody.scrollTop =
+  chatBody.scrollHeight;
+}
+socket.on('join room',(orderId) =>{
+  socket.join(orderId);
+  // Notify all agents that a new human is waiting
+  io.emit('new ticket alert',{ orderId: orderId, time: new Date()});
+});
+</script>
+<footer>
+‎        <section><p>&copy; 2026 Swift Bee Delivery Application</p></section>
+‎    </footer>
+</body>
+</html>
